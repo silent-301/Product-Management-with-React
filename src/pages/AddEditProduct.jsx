@@ -12,12 +12,15 @@ const AddEditProduct = () => {
     price: '',
     description: '',
     category: '',
-    thumbnail: 'https://via.placeholder.com/150'
+    thumbnail: 'https://via.placeholder.com/150',
+    rating: 0,
+    stock: 0,
+    brand: ''
   });
 
   useEffect(() => {
     if (id && products.length > 0) {
-      const existingProduct = products.find(p => p.id === parseInt(id));
+      const existingProduct = products.find(p => p.id === id);
       if (existingProduct) {
         setFormData(existingProduct);
       }
@@ -30,8 +33,9 @@ const AddEditProduct = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const method = id ? 'PUT' : 'POST';
-    const url = id ? `https://dummyjson.com/products/${id}` : 'https://dummyjson.com/products/add';
+    const isEdit = !!id;
+    const method = isEdit ? 'PATCH' : 'POST';
+    const url = isEdit ? `http://localhost:3000/Product/${id}` : 'http://localhost:3000/Product';
 
     try {
       const res = await fetch(url, {
@@ -39,15 +43,20 @@ const AddEditProduct = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
-      const data = await res.json();
+      const result = await res.json();
 
-      if (id) {
-        setProducts(products.map(p => p.id === parseInt(id) ? { ...formData, ...data } : p));
+      if (res.ok) {
+        if (isEdit) {
+          const updatedProduct = { ...result.data, id: result.data._id };
+          setProducts(products.map(p => p.id === id ? updatedProduct : p));
+        } else {
+          const newProduct = { ...result.product, id: result.product._id };
+          setProducts([newProduct, ...products]);
+        }
+        navigate('/');
       } else {
-        setProducts([{ ...formData, ...data, id: Date.now() }, ...products]);
+        alert(result.error || "Failed to save product");
       }
-      
-      navigate('/');
     } catch (err) {
       console.error("Error saving product:", err);
     }

@@ -10,9 +10,13 @@ const ProductDetails = () => {
   useEffect(() => {
     const fetchSingleProduct = async () => {
       try {
-        const res = await fetch(`https://dummyjson.com/products/${id}`);
-        const data = await res.json();
-        setProduct(data);
+        const res = await fetch(`http://localhost:3000/Product/${id}`);
+        const result = await res.json();
+        if (res.ok) {
+          setProduct(result.data);
+        } else {
+          console.error("Product not found");
+        }
         setLoading(false);
       } catch (err) {
         console.error("Error fetching product details:", err);
