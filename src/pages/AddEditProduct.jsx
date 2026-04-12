@@ -35,7 +35,7 @@ const AddEditProduct = () => {
     e.preventDefault();
     const isEdit = !!id;
     const method = isEdit ? 'PATCH' : 'POST';
-    const url = isEdit ? `http://localhost:3000/Product/${id}` : 'http://localhost:3000/Product';
+    const url = isEdit ? `https://product-management-with-react-backe.vercel.app/Product/${id}` : 'https://product-management-with-react-backe.vercel.app/Product';
 
     try {
       const res = await fetch(url, {
