@@ -10,7 +10,7 @@ const ProductDetails = () => {
   useEffect(() => {
     const fetchSingleProduct = async () => {
       try {
-        const res = await fetch(`http://localhost:3000/Product/${id}`);
+        const res = await fetch(`https://product-management-with-react-backe.vercel.app/Product/${id}`);
         const result = await res.json();
         if (res.ok) {
           setProduct(result.data);
