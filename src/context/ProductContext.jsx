@@ -8,7 +8,7 @@ export const ProductProvider = ({ children }) => {
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const API_URL = "http://localhost:3000/Product"; 
+  const API_URL = "https://product-management-with-react-backe.vercel.app/Product"; 
 
   const fetchProducts = async () => {
     setLoading(true);
